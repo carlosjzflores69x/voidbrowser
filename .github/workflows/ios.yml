@@ -1,0 +1,79 @@
+name: iOS Simulator
+
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20.18.1"
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: "10.29.3"
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: "1.84.1"
+          targets: aarch64-apple-ios-sim
+
+      - name: Rust cache
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Install frontend dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build frontend
+        run: pnpm build
+
+      - name: Test Rust backend
+        working-directory: src-tauri
+        run: cargo test --locked
+
+      - name: Initialize iOS project
+        run: pnpm tauri ios init --ci
+
+      - name: Build iOS Simulator app
+        run: pnpm tauri ios build --target aarch64-apple-ios-sim --debug
+
+      - name: Locate iOS Simulator app
+        run: |
+          IOS_APP_PATH="$(find src-tauri/gen/apple/build -type d -name 'VoidBrowser.app' -print -quit)"
+          test -n "$IOS_APP_PATH"
+          echo "IOS_APP_PATH=$IOS_APP_PATH" >> "$GITHUB_ENV"
+
+      - name: Launch app in iOS Simulator
+        run: |
+          DEVICE_UDID="$(xcrun simctl list devices available -j | python3 -c 'import json,sys; devices=json.load(sys.stdin)["devices"]; print(next(d["udid"] for runtime in devices.values() for d in runtime if d["isAvailable"] and d["name"].startswith("iPhone")))' )"
+          xcrun simctl boot "$DEVICE_UDID"
+          xcrun simctl bootstatus "$DEVICE_UDID" -b
+          xcrun simctl install "$DEVICE_UDID" "$IOS_APP_PATH"
+          xcrun simctl launch "$DEVICE_UDID" com.voidbrowser.app
+
+      - name: Upload iOS Simulator app
+        uses: actions/upload-artifact@v4
+        with:
+          name: voidbrowser-ios-simulator
+          path: ${{ env.IOS_APP_PATH }}
+          if-no-files-found: error
+          retention-days: 14

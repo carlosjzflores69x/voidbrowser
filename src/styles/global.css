@@ -72,6 +72,18 @@ button:focus:not(:focus-visible) {
   animation: spin 0.8s linear infinite;
 }
 
+@media (max-width: 480px) {
+  .mobile-hide {
+    display: none;
+  }
+
+  .mobile-control {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+  }
+}
+
 /* Tab open/close animation */
 [data-tab] {
   animation: tab-open 0.15s ease-out;

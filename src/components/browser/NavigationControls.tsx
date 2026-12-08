@@ -24,7 +24,7 @@ export function NavigationControls() {
   return (
     <div class="flex items-center gap-1 mr-2">
       <button
-        class="w-8 h-8 flex items-center justify-center rounded hover:bg-neutral-600 text-neutral-300 hover:text-neutral-100 transition-colors"
+        class="mobile-control w-8 h-8 flex items-center justify-center rounded hover:bg-neutral-600 text-neutral-300 hover:text-neutral-100 transition-colors"
         onClick={handleBack}
         title="Back"
       >
@@ -33,7 +33,7 @@ export function NavigationControls() {
         </svg>
       </button>
       <button
-        class="w-8 h-8 flex items-center justify-center rounded hover:bg-neutral-600 text-neutral-300 hover:text-neutral-100 transition-colors"
+        class="mobile-control mobile-hide w-8 h-8 flex items-center justify-center rounded hover:bg-neutral-600 text-neutral-300 hover:text-neutral-100 transition-colors"
         onClick={handleForward}
         title="Forward"
       >
@@ -42,7 +42,7 @@ export function NavigationControls() {
         </svg>
       </button>
       <button
-        class="w-8 h-8 flex items-center justify-center rounded hover:bg-neutral-600 text-neutral-300 hover:text-neutral-100 transition-colors"
+        class="mobile-control w-8 h-8 flex items-center justify-center rounded hover:bg-neutral-600 text-neutral-300 hover:text-neutral-100 transition-colors"
         onClick={handleReload}
         title="Reload"
       >
@@ -51,7 +51,7 @@ export function NavigationControls() {
         </svg>
       </button>
       <button
-        class="w-8 h-8 flex items-center justify-center rounded hover:bg-neutral-600 text-neutral-300 hover:text-neutral-100 transition-colors"
+        class="mobile-control mobile-hide w-8 h-8 flex items-center justify-center rounded hover:bg-neutral-600 text-neutral-300 hover:text-neutral-100 transition-colors"
         onClick={handleHome}
         title="Home"
       >

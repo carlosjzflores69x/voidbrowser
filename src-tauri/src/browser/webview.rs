@@ -1021,11 +1021,11 @@ pub fn about_page_html() -> String {
         </div>
         <div class="info-row">
             <span class="info-label">Platform</span>
-            <span class="info-value">Windows 10/11</span>
+            <span class="info-value">Windows 10/11 and iOS</span>
         </div>
         <div class="info-row">
             <span class="info-label">Engine</span>
-            <span class="info-value">WebView2 (Chromium)</span>
+            <span class="info-value">WebView2 (Chromium) / WKWebView (WebKit)</span>
         </div>
     </div>
     <div class="privacy-pledge">

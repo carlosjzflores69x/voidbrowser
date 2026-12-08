@@ -135,7 +135,7 @@ export function AddressBar() {
   };
 
   return (
-    <div class="flex-1 flex items-center h-8 bg-neutral-700 rounded-md px-3 text-sm font-mono relative">
+    <div class="min-w-0 flex-1 flex items-center h-8 bg-neutral-700 rounded-md px-3 text-sm font-mono relative">
       {isHttps() && !isEditing() && (
         <svg
           class="w-4 h-4 mr-2 text-green-400 flex-shrink-0"

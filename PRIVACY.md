@@ -1,41 +1,21 @@
-# VoidBrowser Privacy Policy
+# VoidBrowser Privacy Notes
 
-**VoidBrowser collects no data. Period.**
-
-## What we don't do
-
-- No telemetry
-- No analytics
-- No crash reports
-- No accounts
-- No cloud sync
-- No data collection of any kind — not even "anonymous" usage stats
+VoidBrowser does not send telemetry, analytics, crash reports, account data, or browsing history to its own servers. This does not cover requests made by websites you visit or by the operating system and its embedded web engine.
 
 ## Local storage
 
-Bookmarks and settings are stored locally on your machine, encrypted with SQLCipher. The encryption key is stored in your operating system's credential manager (Windows Credential Manager). We never see it.
+Bookmarks, history, and settings are stored in a local SQLCipher-encrypted database. VoidBrowser uses the operating-system credential store for the encryption key when available and falls back to a key file in the app data directory if the credential store cannot be used. On iOS, app data is kept within the iOS app sandbox.
 
 ## Browsing data
 
-Cookies, history, cache, and all other browsing data are destroyed when you close the browser. Every session starts clean.
+Web browsing runs in an embedded system web engine. Windows uses WebView2 in incognito mode. iOS uses Apple's WKWebView, and storage lifecycle and tracking protections are subject to WebKit and iOS behavior. VoidBrowser does not promise that all iOS web data is erased when the app closes.
 
-## Network requests
+## Network requests and protections
 
-VoidBrowser only makes outbound requests that you initiate:
+Page navigation is initiated by the user. EasyList and EasyPrivacy rules are bundled with the app and are not fetched as background updates. Windows uses native WebView2 request interception for those rules and disables WebView2 SmartScreen. The iOS version currently has no native request interception, so its bundled ad/tracker rules are not enforced. It also does not guarantee WebRTC leak prevention or Windows-equivalent fingerprint resistance.
 
-- **Page navigation** — sites you choose to visit
-- **Filter list updates** — EasyList and EasyPrivacy from their public CDNs
-
-That's it. There are no background requests, no phone-home endpoints, no update checks against our servers.
-
-## We have no servers
-
-There is nothing to subpoena, hack, or breach. We cannot comply with data requests because we have no data. We cannot be compelled to add backdoors because there is no infrastructure to add them to.
-
-## WebView2 SmartScreen
-
-Microsoft's WebView2 runtime enables SmartScreen by default, which sends URLs to Microsoft's servers. VoidBrowser disables SmartScreen to prevent this.
+Websites, WebView2, WebKit, and the operating system may make their own network requests and apply their own policies. VoidBrowser cannot control or make guarantees about those requests.
 
 ## License
 
-This project is licensed under the Mozilla Public License 2.0. You can read the source code and verify every claim on this page.
+This project is licensed under the Mozilla Public License 2.0. You can read the source code and verify the app's behavior.

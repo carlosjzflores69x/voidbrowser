@@ -196,7 +196,7 @@ function App() {
         <AddressBar />
         {/* Sidebar toggle button */}
         <button
-          class="w-8 h-8 flex items-center justify-center rounded hover:bg-neutral-600 text-neutral-400 hover:text-neutral-200 ml-1"
+          class="mobile-control w-8 h-8 flex items-center justify-center rounded hover:bg-neutral-600 text-neutral-400 hover:text-neutral-200 ml-1"
           onClick={() => toggleSidebar()}
           title="Toggle sidebar (Ctrl+B)"
         >
@@ -211,7 +211,7 @@ function App() {
         </button>
         {/* Settings button */}
         <button
-          class="w-8 h-8 flex items-center justify-center rounded hover:bg-neutral-600 text-neutral-400 hover:text-neutral-200 ml-1"
+          class="mobile-control w-8 h-8 flex items-center justify-center rounded hover:bg-neutral-600 text-neutral-400 hover:text-neutral-200 ml-1"
           onClick={() => toggleSettings()}
           title="Settings (Ctrl+,)"
         >

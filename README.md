@@ -4,27 +4,30 @@
 **Your browser. Your data. Nobody else's.**
 
 
-A zero-tracking privacy browser for Windows. VoidBrowser collects nothing — no telemetry, no analytics, no accounts, no cloud. The browser binary is the entire product. All user data lives on your machine, encrypted, and dies when you say so.
+A privacy-focused browser for Windows and iOS. VoidBrowser collects no telemetry, analytics, or account data.
 
 ## What makes Void different
 
-1. **We never know who you are.** No accounts, no sign-ins, no identifiers of any kind.
-2. **We never know what you browse.** No telemetry, no analytics, no crash reports. Zero outbound requests to our servers — because we have no servers.
-3. **We never know you exist.** There is no registration, no license activation, no update ping. Download, run, done.
+1. **No accounts or sign-ins.**
+2. **No telemetry or analytics.** VoidBrowser does not send browsing data to its own servers.
+3. **Local data.** Bookmarks, history, and settings are stored on-device in an encrypted database.
 
 ## Features
 
-- **Ad and tracker blocking** — Powered by Brave's adblock engine with EasyList and EasyPrivacy filters. Blocks ads, trackers, and other unwanted requests before they load.
-- **Fingerprint resistance** — Spoofs canvas, WebGL, AudioContext, navigator properties, screen dimensions, and more. Each session generates a unique noise seed so your fingerprint changes every time.
-- **HTTPS-only mode** — Automatically upgrades HTTP connections to HTTPS. Shows a warning page when a secure connection isn't available.
-- **Encrypted bookmarks and settings** — Stored locally in a SQLCipher-encrypted database. The key lives in your OS credential manager, never leaves your machine.
-- **Ephemeral browsing** — Cookies, history, and cache are destroyed on exit. Every session starts clean. No "incognito mode" needed — it's the default.
-- **WebRTC leak prevention** — Strips non-local ICE candidates to prevent IP leaks through WebRTC.
-- **No SmartScreen** — Disables WebView2's built-in SmartScreen to prevent URL leakage to Microsoft.
+- **Tabbed browsing, bookmarks, and history** — Stored locally in a SQLCipher-encrypted database.
+- **HTTPS-only navigation** — Blocks HTTP navigations unless the user allows them for a site.
+- **Fingerprint and cookie scripts** — Best-effort JavaScript protections; these do not replace browser-engine privacy controls.
+
+## Platform support
+
+- **Windows 10/11:** Uses WebView2 (Chromium). Native request interception applies the bundled EasyList and EasyPrivacy filters.
+- **iOS:** Uses Apple's WKWebView. Browsing, tabs, local bookmarks/history, and HTTPS-only navigation are available. iOS does not currently have native request interception in this app, so ad/tracker filter rules and blocked-request counts are not active. WebKit/iOS controls cookie and WebRTC behavior; VoidBrowser does not currently guarantee WebRTC leak prevention or the same fingerprint resistance as on Windows.
+
+The iOS build is currently intended for the iOS Simulator. It is not signed for App Store or device distribution.
 
 ## Download
 
-Download the latest installer from [GitHub Releases](https://github.com/glebschkv/voidbrowser/releases).
+Download the latest Windows installer from [GitHub Releases](https://github.com/carlosjzflores69x/voidbrowser/releases). iOS Simulator builds are published as workflow artifacts.
 
 ## Build from source
 
@@ -34,6 +37,7 @@ Download the latest installer from [GitHub Releases](https://github.com/glebschk
 - [pnpm](https://pnpm.io/) 10.x
 - [Rust](https://rustup.rs/) stable toolchain
 - Windows 10/11 with [WebView2 runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/)
+- For iOS Simulator builds: macOS with Xcode and the iOS Simulator
 
 ### Steps
 
@@ -44,7 +48,16 @@ pnpm install
 pnpm tauri build
 ```
 
-The installer will be in `src-tauri/target/release/bundle/nsis/`.
+On Windows, the installer will be in `src-tauri/target/release/bundle/nsis/`.
+
+On macOS, initialize and build the iOS Simulator app:
+
+```bash
+pnpm tauri ios init
+pnpm tauri ios build --target aarch64-apple-ios-sim --debug
+```
+
+The iOS Simulator build and Rust tests also run in the `iOS Simulator` GitHub Actions workflow. Download its `voidbrowser-ios-simulator` artifact to try the `.app` in the Simulator.
 
 ## Privacy
 

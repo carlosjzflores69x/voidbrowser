@@ -72,7 +72,7 @@ export function SettingsPage() {
           if (e.target === e.currentTarget) closeSettings();
         }}
       >
-        <div class="w-[420px] max-h-[80vh] bg-neutral-800 rounded-lg border border-neutral-700 shadow-xl overflow-hidden flex flex-col">
+        <div class="w-[420px] max-w-[calc(100vw-1rem)] max-h-[80vh] bg-neutral-800 rounded-lg border border-neutral-700 shadow-xl overflow-hidden flex flex-col">
           {/* Header */}
           <div class="flex items-center justify-between px-4 py-3 border-b border-neutral-700">
             <h2 class="text-sm font-medium text-neutral-100">Settings</h2>
